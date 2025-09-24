@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LeadLens</title>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 400px;
+      max-height: 600px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .header {
+      background-color: #0077B5;
+      color: white;
+      padding: 12px;
+      text-align: center;
+    }
+    
+    .content {
+      padding: 12px;
+      max-height: 450px;
+      overflow-y: auto;
+    }
+    
+    .post-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      padding: 10px;
+    }
+    
+    .post-content {
+      font-size: 14px;
+      margin-bottom: 8px;
+      max-height: 100px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .post-meta {
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .actions {
+      padding: 12px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+    }
+    
+    button {
+      background-color: #0077B5;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+    
+    button:disabled {
+      background-color: #cccccc;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .error {
+      color: red;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .success {
+      color: green;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .debug-section {
+      margin-top: 10px;
+      padding: 10px;
+      border-top: 1px dashed #ccc;
+      font-size: 12px;
+    }
+    
+    .debug-toggle {
+      color: #999;
+      text-decoration: underline;
+      cursor: pointer;
+      text-align: center;
+      font-size: 11px;
+    }
+    
+    .debug-info {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .selection-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .selection-actions button {
+      font-size: 12px;
+      padding: 4px 8px;
+      background-color: #f0f0f0;
+      color: #333;
+    }
+    
+    .selection-actions button:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .post-count {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>LeadLens</h2>
+    <p>Select opportunities to save</p>
+  </div>
+  
+  <div id="loading" class="loading">
+    Loading posts from LinkedIn...
+  </div>
+  
+  <div id="error" class="error" style="display: none;">
+    Error loading posts. Make sure you're on a LinkedIn search results page.
+  </div>
+  
+  <div id="success" class="success" style="display: none;">
+    Posts successfully sent to LeadLens!
+  </div>
+  
+  <div id="content" class="content" style="display: none;">
+    <div class="selection-actions">
+      <div class="post-count" id="post-count">Found 0 posts</div>
+      <div>
+        <button id="select-all-btn">Select All</button>
+        <button id="unselect-all-btn">Unselect All</button>
+      </div>
+    </div>
+    <div id="posts-container"></div>
+  </div>
+  
+  <div class="actions">
+    <button id="refresh-btn">Refresh</button>
+    <button id="send-btn" disabled>Send Selected</button>
+    <button id="debug-btn" style="background-color: #999;">Debug</button>
+  </div>
+  
+  <div id="debug-section" class="debug-section" style="display: none;">
+    <div class="debug-toggle" id="debug-toggle">Show technical details</div>
+    <div id="debug-info" class="debug-info"></div>
+  </div>
+  
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "LeadLens LinkedIn Scraper",
+  "version": "1.0.0",
+  "description": "Extract freelance opportunities from LinkedIn search results",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": "public/icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.linkedin.com/*"],
+      "js": ["src/utils.js", "src/content.js"]
+    }
+  ]
+}
+
+
